@@ -158,10 +158,11 @@ window.WEDDING_CONFIG = {
   },
 
   // Nhạc nền: Điền đường dẫn file MP3 nếu muốn dùng bài riêng (vd: "assets/music/wedding.mp3")
-  // Nếu để trống, web sẽ phát bản hòa tấu Piano & Strings "Canon in D" lãng mạn tích hợp sẵn
+  // Nếu để trống hoặc lỗi mạng, web sẽ tự chuyển sang bản hòa tấu Piano & Strings "Canon in D"
   music: {
-    audioUrl: "",
-    title: "Canon in D — Piano & Strings",
+    audioUrl:
+      "https://statics.pancake.vn/web-media/5e/ee/bf/4a/afa10d3bdf98ca17ec3191ebbfd3c829d135d06939ee1f1b712d731d-w:0-h:0-l:2938934-t:audio/mpeg.mp3",
+    title: "Nhạc Cưới Mẫu Trắng Voan",
   },
 
   // Lời chúc mẫu hiển thị sẵn trong Sổ Lưu Bút

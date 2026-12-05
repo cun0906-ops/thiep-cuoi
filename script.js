@@ -793,6 +793,10 @@
       else start();
     }
 
+    if (cfg.music?.audioUrl && audioEl) {
+      audioEl.src = cfg.music.audioUrl;
+    }
+
     btn.addEventListener("click", toggle);
     return { start, stop, toggle };
   })();
