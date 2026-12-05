@@ -560,7 +560,10 @@
         qrImg.onerror = null;
         qrImg.src = buildFallbackQrSvg(info.accountNumber, info.accountHolder);
       };
+      qrImg.classList.remove("qr-fade");
+      void qrImg.offsetWidth;
       qrImg.src = vietQrUrl;
+      qrImg.classList.add("qr-fade");
     }
 
     tabs.forEach((btn) => btn.addEventListener("click", () => renderGift(btn.dataset.giftTab)));

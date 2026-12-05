@@ -177,7 +177,7 @@ window.WEDDING_CONFIG = {
       accountNumber: "",
       accountHolder: "Chú Rể — Xuân Trường",
       transferNote: "Mung cuoi Xuan Truong & Hai Yen",
-      customQrImage: "assets/images/qr-groom.jpg",
+      customQrImage: "assets/images/qr-groom.png",
     },
     bride: {
       label: "Mừng Cô Dâu",
@@ -186,7 +186,7 @@ window.WEDDING_CONFIG = {
       accountNumber: "",
       accountHolder: "Cô Dâu — Hải Yến",
       transferNote: "Mung cuoi Xuan Truong & Hai Yen",
-      customQrImage: "assets/images/qr-bride.jpg",
+      customQrImage: "assets/images/qr-bride.png",
     },
   },
 
