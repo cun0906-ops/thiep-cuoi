@@ -88,19 +88,19 @@ window.WEDDING_CONFIG = {
   // Câu chuyện tình yêu
   story: [
     {
-      date: "Tháng 09 . 2022",
+      date: "Tháng 01 . 2023",
       title: "Lần đầu gặp gỡ",
       description:
         "Một buổi chiều mưa nhẹ, ánh mắt tình cờ chạm nhau đã mở ra câu chuyện đẹp nhất của thanh xuân.",
     },
     {
-      date: "Tháng 03 . 2023",
+      date: "Tháng 04 . 2023",
       title: "Lời tỏ tình dịu dàng",
       description:
         "Với một bó hoa trắng tinh khôi, chúng mình chính thức gọi nhau là “người thương” và bắt đầu hành trình chung đôi.",
     },
     {
-      date: "Tháng 10 . 2025",
+      date: "Tháng 10 . 2026",
       title: "Cầu hôn dưới ánh hoàng hôn",
       description:
         "Chiếc nhẫn nhỏ được trao cùng câu hỏi “Làm vợ anh nhé?” và cái gật đầu hạnh phúc.",
@@ -116,16 +116,16 @@ window.WEDDING_CONFIG = {
   // Hình ảnh cưới thật của Xuân Trường & Hải Yến (đủ 37 ảnh từ album gốc)
   images: {
     hero: "assets/images/wedding/photo-01.jpg",
-    // Danh sách ảnh chạy slide ở đầu trang (tuyển chọn đủ các bộ trang phục & góc chụp)
+    // Danh sách ảnh chạy slide ở đầu trang (tất cả đều là ảnh đôi đủ cả Cô Dâu & Chú Rể)
     heroSlides: [
       "assets/images/wedding/photo-01.jpg",
-      "assets/images/wedding/photo-05.jpg",
-      "assets/images/wedding/photo-10.jpg",
-      "assets/images/wedding/photo-15.jpg",
-      "assets/images/wedding/photo-20.jpg",
-      "assets/images/wedding/photo-25.jpg",
-      "assets/images/wedding/photo-30.jpg",
-      "assets/images/wedding/photo-35.jpg",
+      "assets/images/wedding/photo-04.jpg",
+      "assets/images/wedding/photo-11.jpg",
+      "assets/images/wedding/photo-12.jpg",
+      "assets/images/wedding/photo-17.jpg",
+      "assets/images/wedding/photo-23.jpg",
+      "assets/images/wedding/photo-31.jpg",
+      "assets/images/wedding/photo-36.jpg",
     ],
     gallery: [
       { src: "assets/images/wedding/photo-01.jpg", caption: "Xuân Trường & Hải Yến — Khoảnh khắc 01", layout: "tall" },
