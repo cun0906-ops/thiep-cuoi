@@ -43,8 +43,10 @@
     const isCustomGuest = guestName !== "Quý Khách & Gia Đình";
 
     // Intro & Hero
-    $("#intro-initial-groom").textContent = cfg.couple.groom.initial;
-    $("#intro-initial-bride").textContent = cfg.couple.bride.initial;
+    const introAvatarEl = $("#intro-avatar-img");
+    if (introAvatarEl && cfg.images.introAvatar) {
+      introAvatarEl.src = cfg.images.introAvatar;
+    }
     $("#intro-groom").textContent = cfg.couple.groom.shortName;
     $("#intro-bride").textContent = cfg.couple.bride.shortName;
     $("#intro-date").textContent = cfg.wedding.displayDate;

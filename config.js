@@ -115,6 +115,7 @@ window.WEDDING_CONFIG = {
 
   // Hình ảnh cưới thật của Xuân Trường & Hải Yến (đủ 37 ảnh từ album gốc)
   images: {
+    introAvatar: "assets/images/wedding/intro-avatar.jpg",
     hero: "assets/images/wedding/photo-01.jpg",
     // Danh sách ảnh chạy slide ở đầu trang (tất cả đều là ảnh đôi đủ cả Cô Dâu & Chú Rể)
     heroSlides: [
