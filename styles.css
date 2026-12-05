@@ -1064,36 +1064,25 @@ body.invite-opened .hero-content > :nth-child(6) { transition-delay: 1.12s; }
   will-change: transform;
 }
 
-.reveal.is-visible .gallery-item {
+.gallery-item.is-photo-visible {
   clip-path: inset(0 0 0 0 round 16px);
   opacity: 1;
   transform: translateY(0);
 }
 
-.reveal.is-visible .gallery-item img {
+.gallery-item.is-photo-visible img {
   transform: scale(1.03);
   filter: saturate(1) brightness(1);
 }
 
-.reveal.is-visible .gallery-item::after {
-  animation: photoVeilSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.gallery-item.is-photo-visible::after {
+  animation: photoVeilSweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
 }
 
-.reveal.is-visible .gallery-item:nth-child(1),
-.reveal.is-visible .gallery-item:nth-child(1) img { transition-delay: 0.1s; }
-.reveal.is-visible .gallery-item:nth-child(1)::after { animation-delay: 0.35s; }
-
-.reveal.is-visible .gallery-item:nth-child(2),
-.reveal.is-visible .gallery-item:nth-child(2) img { transition-delay: 0.28s; }
-.reveal.is-visible .gallery-item:nth-child(2)::after { animation-delay: 0.55s; }
-
-.reveal.is-visible .gallery-item:nth-child(3),
-.reveal.is-visible .gallery-item:nth-child(3) img { transition-delay: 0.44s; }
-.reveal.is-visible .gallery-item:nth-child(3)::after { animation-delay: 0.72s; }
-
-.reveal.is-visible .gallery-item:nth-child(4),
-.reveal.is-visible .gallery-item:nth-child(4) img { transition-delay: 0.6s; }
-.reveal.is-visible .gallery-item:nth-child(4)::after { animation-delay: 0.88s; }
+.gallery-item:nth-child(even).is-photo-visible,
+.gallery-item:nth-child(even).is-photo-visible img {
+  transition-delay: 0.12s;
+}
 
 @keyframes photoVeilSweep {
   from {

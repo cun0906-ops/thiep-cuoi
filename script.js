@@ -932,8 +932,11 @@
      ============================================================ */
   function setupScrollReveal() {
     const targets = $$(".reveal");
+    const photoTargets = $$(".gallery-item");
+
     if (!("IntersectionObserver" in window)) {
       targets.forEach((el) => el.classList.add("is-visible"));
+      photoTargets.forEach((el) => el.classList.add("is-photo-visible"));
       return;
     }
 
@@ -946,10 +949,23 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
-
     targets.forEach((el) => observer.observe(el));
+
+    // Quan sát riêng từng ảnh trong album 37 ảnh để mỗi ảnh mở rèm mượt đúng lúc cuộn tới
+    const photoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-photo-visible");
+            photoObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    );
+    photoTargets.forEach((el) => photoObserver.observe(el));
   }
 
   function setupScrollEffects() {
@@ -975,9 +991,9 @@
             heroMedia.style.transform = `translate3d(0, ${y * 0.14}px, 0)`;
           }
 
-          // Subtle editorial parallax inside gallery photo frames
+          // Subtle editorial parallax inside visible gallery photo frames
           const vh = window.innerHeight;
-          $$(".gallery-section.is-visible .gallery-item").forEach((item) => {
+          $$(".gallery-item.is-photo-visible").forEach((item) => {
             const img = item.querySelector("img");
             if (!img || item.matches(":hover")) return;
             const rect = item.getBoundingClientRect();
