@@ -69,8 +69,7 @@ window.WEDDING_CONFIG = {
       date: "Chủ Nhật, 27/12/2026 (19/11/2026 Âm lịch)",
       venue: "Tư Gia Nhà Trai",
       address: "Xóm 4 - Thôn Cao Phú - Xã Nam Tiên Hưng - Tỉnh Hưng Yên",
-      mapUrl:
-        "https://www.google.com/maps/search/?api=1&query=X%C3%B3m+4%2C+Th%C3%B4n+Cao+Ph%C3%BA%2C+X%C3%A3+Nam+Ti%C3%AAn+H%C6%B0ng%2C+T%E1%BB%89nh+H%C6%B0ng+Y%C3%AAn",
+      mapUrl: "https://maps.app.goo.gl/cPvoCEn9pX6vozyP6?g_st=iz",
       note: "Trân trọng đón tiếp Quý khách đến chung vui cùng gia đình Nhà Trai",
     },
     {
@@ -81,8 +80,7 @@ window.WEDDING_CONFIG = {
       date: "Chủ Nhật, 27/12/2026 (19/11/2026 Âm lịch)",
       venue: "Tư Gia Nhà Gái",
       address: "Xóm 8 - Thôn Đình Phùng - Xã Tiên Hưng - Tỉnh Hưng Yên",
-      mapUrl:
-        "https://www.google.com/maps/search/?api=1&query=X%C3%B3m+8%2C+Th%C3%B4n+%C4%90%C3%ACnh+Ph%C3%B9ng%2C+X%C3%A3+Ti%C3%AAn+H%C6%B0ng%2C+T%E1%BB%89nh+H%C6%B0ng+Y%C3%AAn",
+      mapUrl: "https://maps.app.goo.gl/brmQaMVf1DpsBVZw6?g_st=iz",
       note: "Trân trọng đón tiếp Quý khách đến chung vui cùng gia đình Nhà Gái",
     },
   ],
@@ -143,25 +141,25 @@ window.WEDDING_CONFIG = {
     ],
   },
 
-  // Thông tin Mừng Cưới (Hỗ trợ tự động tạo mã VietQR hoặc dùng ảnh QR riêng)
+  // Thông tin Mừng Cưới (Hỗ trợ dùng ảnh QR trực tiếp hoặc tự tạo VietQR)
   gifts: {
     groom: {
       label: "Mừng Chú Rể",
-      bankId: "VCB", // Mã ngân hàng VietQR: VCB, TCB, MB, ACB, BIDV, VPB, TPB...
-      bankName: "Vietcombank",
-      accountNumber: "1029384756",
-      accountHolder: "NGUYEN XUAN TRUONG",
+      bankId: "TCB",
+      bankName: "Techcombank",
+      accountNumber: "",
+      accountHolder: "Chú Rể — Xuân Trường",
       transferNote: "Mung cuoi Xuan Truong & Hai Yen",
-      customQrImage: "", // Để trống để tự tạo VietQR, hoặc điền đường dẫn ảnh QR của bạn
+      customQrImage: "assets/images/qr-groom.jpg",
     },
     bride: {
       label: "Mừng Cô Dâu",
-      bankId: "TCB",
-      bankName: "Techcombank",
-      accountNumber: "190384756201",
-      accountHolder: "HAI YEN",
+      bankId: "",
+      bankName: "VietQR — Napas 247",
+      accountNumber: "",
+      accountHolder: "Cô Dâu — Hải Yến",
       transferNote: "Mung cuoi Xuan Truong & Hai Yen",
-      customQrImage: "",
+      customQrImage: "assets/images/qr-bride.jpg",
     },
   },
 

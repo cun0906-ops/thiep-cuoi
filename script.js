@@ -538,7 +538,15 @@
 
       bankEl.textContent = info.bankName;
       holderEl.textContent = info.accountHolder;
-      numEl.textContent = info.accountNumber;
+
+      const accountRow = numEl.closest(".gift-account-row");
+      if (info.accountNumber && info.accountNumber.trim()) {
+        numEl.textContent = info.accountNumber;
+        if (accountRow) accountRow.style.display = "flex";
+      } else {
+        numEl.textContent = "";
+        if (accountRow) accountRow.style.display = "none";
+      }
 
       const vietQrUrl =
         info.customQrImage ||

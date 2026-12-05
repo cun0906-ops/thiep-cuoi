@@ -2049,8 +2049,8 @@ body.invite-opened .hero-content > :nth-child(6) { transition-delay: 1.12s; }
 }
 
 .qr-frame {
-  width: 204px;
-  height: 204px;
+  width: 244px;
+  height: 268px;
   margin: 0 auto 14px;
   padding: 10px;
   border-radius: 18px;
