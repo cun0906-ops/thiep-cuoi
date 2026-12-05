@@ -68,8 +68,9 @@ window.WEDDING_CONFIG = {
       time: "07:30",
       date: "Chủ Nhật, 27/12/2026 (19/11/2026 Âm lịch)",
       venue: "Tư Gia Nhà Trai",
-      address: "X4 - Cao Phú - Nam Tiên Hưng - Hưng Yên",
-      mapUrl: "https://maps.google.com/?q=Cao+Phu+Nam+Tien+Hung+Hung+Yen",
+      address: "Xóm 4 - Thôn Cao Phú - Xã Nam Tiên Hưng - Tỉnh Hưng Yên",
+      mapUrl:
+        "https://www.google.com/maps/search/?api=1&query=X%C3%B3m+4%2C+Th%C3%B4n+Cao+Ph%C3%BA%2C+X%C3%A3+Nam+Ti%C3%AAn+H%C6%B0ng%2C+T%E1%BB%89nh+H%C6%B0ng+Y%C3%AAn",
       note: "Trân trọng đón tiếp Quý khách đến chung vui cùng gia đình Nhà Trai",
     },
     {
@@ -79,8 +80,9 @@ window.WEDDING_CONFIG = {
       time: "07:30",
       date: "Chủ Nhật, 27/12/2026 (19/11/2026 Âm lịch)",
       venue: "Tư Gia Nhà Gái",
-      address: "X8 - Đình Phùng - Tiên Hưng - Hưng Yên",
-      mapUrl: "https://maps.google.com/?q=Dinh+Phung+Tien+Hung+Hung+Yen",
+      address: "Xóm 8 - Thôn Đình Phùng - Xã Tiên Hưng - Tỉnh Hưng Yên",
+      mapUrl:
+        "https://www.google.com/maps/search/?api=1&query=X%C3%B3m+8%2C+Th%C3%B4n+%C4%90%C3%ACnh+Ph%C3%B9ng%2C+X%C3%A3+Ti%C3%AAn+H%C6%B0ng%2C+T%E1%BB%89nh+H%C6%B0ng+Y%C3%AAn",
       note: "Trân trọng đón tiếp Quý khách đến chung vui cùng gia đình Nhà Gái",
     },
   ],
