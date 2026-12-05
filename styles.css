@@ -2072,6 +2072,17 @@ body.invite-opened .hero-content > :nth-child(6) { transition-delay: 1.12s; }
   margin: 2px 0 10px;
 }
 
+.gift-thankyou {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
 .gift-account-row,
 .share-preview-box {
   display: flex;

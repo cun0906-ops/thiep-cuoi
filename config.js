@@ -45,10 +45,10 @@ window.WEDDING_CONFIG = {
 
   // Ngày giờ cưới chính (định dạng ISO 8601 để tự động tạo Lịch & Đếm ngược)
   wedding: {
-    isoDate: "2026-12-27T07:30:00+07:00",
+    isoDate: "2026-12-27T08:00:00+07:00",
     displayDate: "27 . 12 . 2026",
     dayOfWeek: "CHỦ NHẬT",
-    timeDisplay: "07:30",
+    timeDisplay: "08:00",
     lunarDate: "Nhằm ngày 19 tháng 11 năm Bính Ngọ (19/11/2026 Âm lịch)",
     monthLabel: "Tháng 12 / 2026",
     dressCode: [
@@ -65,7 +65,7 @@ window.WEDDING_CONFIG = {
       id: "groom-ceremony",
       badge: "Nhà Trai",
       title: "Lễ Thành Hôn — Tư Gia Nhà Trai",
-      time: "07:30",
+      time: "08:00",
       date: "Chủ Nhật, 27/12/2026 (19/11/2026 Âm lịch)",
       venue: "Tư Gia Nhà Trai",
       address: "Xóm 4 - Thôn Cao Phú - Xã Nam Tiên Hưng - Tỉnh Hưng Yên",
@@ -76,7 +76,7 @@ window.WEDDING_CONFIG = {
       id: "bride-ceremony",
       badge: "Nhà Gái",
       title: "Lễ Vu Quy — Tư Gia Nhà Gái",
-      time: "07:30",
+      time: "08:00",
       date: "Chủ Nhật, 27/12/2026 (19/11/2026 Âm lịch)",
       venue: "Tư Gia Nhà Gái",
       address: "Xóm 8 - Thôn Đình Phùng - Xã Tiên Hưng - Tỉnh Hưng Yên",
