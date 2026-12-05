@@ -562,49 +562,198 @@
   }
 
   /* ============================================================
-     10. NHẠC NỀN (MP3 TÙY CHỌN HOẶC HỘP NHẠC PIANO WEB AUDIO)
+     10. NHẠC NỀN (MP3 TÙY CHỌN HOẶC HÒA TẤU CANON IN D PIANO & STRINGS)
      ============================================================ */
   const MusicPlayer = (() => {
     const audioEl = $("#bg-audio");
     const btn = $("#music-toggle-btn");
     let isPlaying = false;
     let audioCtx = null;
-    let melodyTimer = null;
-    let noteIndex = 0;
+    let masterGain = null;
+    let reverbNode = null;
+    let stepTimer = null;
+    let stepIndex = 0;
 
-    // Giai điệu piano hộp nhạc dịu dàng (C major / Canon feel)
-    const melody = [
-      523.25, 659.25, 783.99, 659.25,
-      493.88, 587.33, 783.99, 587.33,
-      440.0, 523.25, 659.25, 523.25,
-      392.0, 493.88, 587.33, 493.88,
-      349.23, 440.0, 523.25, 440.0,
-      329.63, 392.0, 523.25, 392.0,
-      349.23, 440.0, 523.25, 587.33,
-      392.0, 493.88, 587.33, 783.99,
+    // Tần số các nốt nhạc chuẩn (Hz) cho Canon in D (Rê trưởng)
+    const N = {
+      D2: 73.42, A2: 110.0, B2: 123.47, Fs2: 92.5, G2: 98.0,
+      D3: 146.83, E3: 164.81, Fs3: 185.0, G3: 196.0, A3: 220.0, B3: 246.94, Cs4: 277.18,
+      D4: 293.66, E4: 329.63, Fs4: 369.99, G4: 392.0, A4: 440.0, B4: 493.88, Cs5: 554.37,
+      D5: 587.33, E5: 659.25, Fs5: 739.99, G5: 783.99, A5: 880.0, B5: 987.77,
+    };
+
+    // 8 ô nhịp hòa âm kinh điển của Canon in D: D - A - Bm - F#m - G - D - G - A
+    const progression = [
+      { bass: N.D3, chord: [N.D4, N.Fs4, N.A4], arp: [N.D4, N.A4, N.D5, N.Fs5] },
+      { bass: N.A2, chord: [N.Cs4, N.E4, N.A4], arp: [N.A3, N.E4, N.A4, N.Cs5] },
+      { bass: N.B2, chord: [N.D4, N.Fs4, N.B4], arp: [N.B3, N.Fs4, N.B4, N.D5] },
+      { bass: N.Fs2, chord: [N.Cs4, N.Fs4, N.A4], arp: [N.Fs3, N.Cs4, N.Fs4, N.A4] },
+      { bass: N.G2, chord: [N.D4, N.G4, N.B4], arp: [N.G3, N.D4, N.G4, N.B4] },
+      { bass: N.D3, chord: [N.D4, N.Fs4, N.A4], arp: [N.D4, N.A4, N.D5, N.Fs5] },
+      { bass: N.G2, chord: [N.D4, N.G4, N.B4], arp: [N.G3, N.D4, N.G4, N.B4] },
+      { bass: N.A2, chord: [N.Cs4, N.E4, N.A4], arp: [N.A3, N.E4, N.A4, N.Cs5] },
     ];
 
-    function playSynthNote(freq) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
+    // Giai điệu 2 vòng (mỗi ô nhịp 4 phách eighth-note = 32 bước / vòng)
+    const melodyCycleA = [
+      N.Fs5, null, N.A5, null,  N.E5, null, N.A5, null,
+      N.D5, null, N.Fs5, null,  N.Cs5, null, N.A4, null,
+      N.B4, null, N.D5, null,   N.A4, null, N.Fs5, null,
+      N.B4, null, N.G5, null,   N.Cs5, null, N.E5, null,
+    ];
+
+    const melodyCycleB = [
+      N.Fs5, N.E5, N.Fs5, N.A5,  N.E5, N.Cs5, N.E5, N.A5,
+      N.D5, N.B4, N.D5, N.Fs5,   N.Cs5, N.A4, N.Cs5, N.E5,
+      N.B4, N.G4, N.B4, N.D5,    N.A4, N.Fs4, N.A4, N.D5,
+      N.B4, N.D5, N.G5, N.Fs5,   N.E5, N.D5, N.Cs5, N.E5,
+    ];
+
+    function createSoftReverb(ctx) {
+      const length = ctx.sampleRate * 2.2;
+      const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        for (let i = 0; i < length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.8);
+        }
+      }
+      const convolver = ctx.createConvolver();
+      convolver.buffer = impulse;
+      return convolver;
+    }
+
+    function initAudioGraph() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return false;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.42;
+
+        const warmthFilter = audioCtx.createBiquadFilter();
+        warmthFilter.type = "lowpass";
+        warmthFilter.frequency.value = 3200;
+
+        reverbNode = createSoftReverb(audioCtx);
+        const reverbGain = audioCtx.createGain();
+        reverbGain.gain.value = 0.34;
+
+        masterGain.connect(warmthFilter);
+        warmthFilter.connect(audioCtx.destination);
+        warmthFilter.connect(reverbNode);
+        reverbNode.connect(reverbGain);
+        reverbGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return true;
+    }
+
+    // Tiếng Felt Piano ấm (kết hợp fundamental + harmonic nhẹ)
+    function playPianoNote(freq, volume = 0.16, duration = 2.1, delay = 0) {
+      if (!audioCtx || !masterGain || !freq) return;
+      const t = audioCtx.currentTime + delay;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const noteFilter = audioCtx.createBiquadFilter();
       const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
 
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, t);
 
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 1.5);
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, t);
+
+      const h2Gain = audioCtx.createGain();
+      h2Gain.gain.value = 0.22;
+
+      noteFilter.type = "lowpass";
+      noteFilter.frequency.setValueAtTime(Math.min(2600, freq * 5), t);
+      noteFilter.frequency.exponentialRampToValueAtTime(Math.max(450, freq * 1.6), t + duration);
+
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(volume, t + 0.022);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+      osc1.connect(noteFilter);
+      osc2.connect(h2Gain);
+      h2Gain.connect(noteFilter);
+      noteFilter.connect(gain);
+      gain.connect(masterGain);
+
+      osc1.start(t);
+      osc2.start(t);
+      osc1.stop(t + duration + 0.05);
+      osc2.stop(t + duration + 0.05);
+    }
+
+    // Dàn dây (Strings pad) êm dịu đệm dưới nền
+    function playStringsChord(notes, duration = 2.0) {
+      if (!audioCtx || !masterGain) return;
+      const t = audioCtx.currentTime;
+      const padFilter = audioCtx.createBiquadFilter();
+      padFilter.type = "lowpass";
+      padFilter.frequency.value = 720;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.06, t + 0.65);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration + 0.35);
+
+      padFilter.connect(gain);
+      gain.connect(masterGain);
+
+      notes.forEach((freq) => {
+        [-4, 4].forEach((detune) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, t);
+          osc.detune.setValueAtTime(detune, t);
+          osc.connect(padFilter);
+          osc.start(t);
+          osc.stop(t + duration + 0.4);
+        });
+      });
+    }
+
+    function playStep() {
+      const cycle = Math.floor(stepIndex / 32) % 2;
+      const posInCycle = stepIndex % 32;
+      const barIdx = Math.floor(posInCycle / 4);
+      const beatInBar = posInCycle % 4;
+      const bar = progression[barIdx];
+
+      // Đầu mỗi ô nhịp: đánh nốt trầm Piano + đệm dàn dây Strings
+      if (beatInBar === 0) {
+        playPianoNote(bar.bass, 0.19, 2.6);
+        playStringsChord(bar.chord, 2.05);
+      }
+
+      // Rải hợp âm Piano dịu dàng theo từng phách
+      const arpNote = bar.arp[beatInBar];
+      playPianoNote(arpNote, 0.095, 1.75, 0.01);
+
+      // Giai điệu chính Canon in D
+      const mel = cycle === 0 ? melodyCycleA[posInCycle] : melodyCycleB[posInCycle];
+      if (mel) {
+        playPianoNote(mel, 0.16, 2.15, 0.02);
+      }
+
+      stepIndex++;
     }
 
     function updateUi() {
       btn.classList.toggle("is-playing", isPlaying);
       btn.setAttribute("aria-pressed", String(isPlaying));
+    }
+
+    function startSynth() {
+      if (!initAudioGraph()) return;
+      isPlaying = true;
+      updateUi();
+      playStep();
+      stepTimer = setInterval(playStep, 520);
     }
 
     function start() {
@@ -620,23 +769,11 @@
             isPlaying = true;
             updateUi();
           })
-          .catch(() => {});
+          .catch(() => startSynth());
         return;
       }
 
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!audioCtx) audioCtx = new AudioContextClass();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-
-      isPlaying = true;
-      updateUi();
-      playSynthNote(melody[noteIndex % melody.length]);
-      noteIndex++;
-      melodyTimer = setInterval(() => {
-        playSynthNote(melody[noteIndex % melody.length]);
-        noteIndex++;
-      }, 680);
+      startSynth();
     }
 
     function stop() {
@@ -645,9 +782,9 @@
       if (cfg.music?.audioUrl) {
         audioEl.pause();
       }
-      if (melodyTimer) {
-        clearInterval(melodyTimer);
-        melodyTimer = null;
+      if (stepTimer) {
+        clearInterval(stepTimer);
+        stepTimer = null;
       }
     }
 
