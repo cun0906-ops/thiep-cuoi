@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư Mời Cưới — Xuân Trường &amp; Hải Yến</title>
+  <meta
+    name="description"
+    content="Thư mời cưới Xuân Trường & Hải Yến — 07:30 Chủ Nhật, 27/12/2026 (19/11/2026 Âm lịch). Trân trọng kính mời Quý khách đến chung vui."
+  />
+
+  <!-- Open Graph / Preview đẹp khi gửi link qua Zalo, Messenger, Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Thư Mời Cưới — Xuân Trường & Hải Yến" />
+  <meta
+    property="og:description"
+    content="Trân trọng kính mời Quý khách đến chung vui Lễ Thành Hôn — 07:30 Chủ Nhật, 27/12/2026 (19/11/2026 Âm lịch)."
+  />
+  <meta property="og:image" content="assets/images/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Dancing+Script:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Thanh tiến độ đọc thiệp mảnh màu champagne -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Nền voan lụa mờ cho màn hình desktop -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- Hiệu ứng cánh hoa trắng / ngọc trai bay nhẹ -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       MÀN MỞ ĐẦU: MÀN VOAN TRẮNG + CON DẤU SÁP MỞ THIỆP
+       ========================================================= -->
+  <div id="voile-intro" class="voile-intro" role="dialog" aria-modal="true" aria-label="Mở thư mời cưới">
+    <div class="voile-curtain voile-curtain-left"></div>
+    <div class="voile-curtain voile-curtain-right"></div>
+
+    <div class="intro-content">
+      <p class="intro-kicker">THƯ MỜI CƯỚI</p>
+
+      <div class="intro-monogram" aria-hidden="true">
+        <span id="intro-initial-groom">T</span>
+        <span class="monogram-amp">&amp;</span>
+        <span id="intro-initial-bride">Y</span>
+      </div>
+
+      <h1 class="intro-names">
+        <span id="intro-groom">Xuân Trường</span>
+        <span class="intro-and">&amp;</span>
+        <span id="intro-bride">Hải Yến</span>
+      </h1>
+
+      <p class="intro-date" id="intro-date">27 . 12 . 2026</p>
+
+      <div class="intro-guest-box" id="intro-guest-box">
+        <span class="intro-guest-label">Trân trọng kính mời</span>
+        <strong class="intro-guest-name" id="intro-guest-name">Quý Khách &amp; Gia Đình</strong>
+      </div>
+
+      <button id="open-invite-btn" class="open-invite-btn" type="button">
+        <span class="wax-seal-ring" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M12 21s-7-4.5-9-9.2C1.6 8.3 3.8 5 7.2 5c1.9 0 3.6 1 4.8 2.5C13.2 6 14.9 5 16.8 5 20.2 5 22.4 8.3 21 11.8 19 16.5 12 21 12 21z"/>
+          </svg>
+        </span>
+        <span>Mở Thiệp Mời</span>
+      </button>
+      <p class="intro-hint">Chạm để mở thiệp &amp; bật nhạc nền</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       KHUNG THIỆP CHÍNH (MOBILE-FIRST EDITORIAL CARD)
+       ========================================================= -->
+  <main class="invitation-shell" id="invitation-shell">
+    <!-- 1. HERO SECTION: ẢNH BÌA TRÀN VIỀN MỜ DẦN VÀO NỀN TRẮNG VOAN -->
+    <section class="hero-section" id="hero">
+      <div class="hero-media">
+        <img id="hero-image" src="assets/images/hero.jpg" alt="Ảnh cưới cô dâu chú rể mẫu Trắng Voan" />
+        <div class="hero-voile-top"></div>
+        <div class="hero-voile-bottom"></div>
+      </div>
+
+      <div class="hero-top-bar">
+        <span class="hero-eyebrow" id="hero-subtitle">TRÂN TRỌNG KÍNH MỜI</span>
+        <span class="hero-guest-pill" id="hero-guest-pill">Quý Khách</span>
+      </div>
+
+      <div class="hero-content">
+        <p class="save-the-date">SAVE THE DATE</p>
+        <h2 class="hero-names">
+          <span id="hero-groom">Xuân Trường</span>
+          <span class="hero-amp">&amp;</span>
+          <span id="hero-bride">Hải Yến</span>
+        </h2>
+        <div class="hero-date-line">
+          <span class="hairline"></span>
+          <span id="hero-date">27 . 12 . 2026</span>
+          <span class="hairline"></span>
+        </div>
+        <p class="hero-cover-note" id="hero-cover-note">
+          Một chương mới của hạnh phúc bắt đầu từ hôm nay
+        </p>
+        <a href="#invitation" class="scroll-cue" aria-label="Cuộn xuống xem nội dung thiệp">
+          <span>Cuộn xuống</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. LỜI MỞ ĐẦU & THÔNG TIN HAI HỌ -->
+    <section class="section invitation-section reveal" id="invitation">
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="line"></span>
+        <svg class="botanical-icon" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M4 12h14M30 12h14" />
+          <path d="M24 4c-3 3-3 13 0 16 3-3 3-13 0-16z" />
+          <path d="M18 12c2-3 5-3 6 0-1 3-4 3-6 0zM30 12c-2-3-5-3-6 0 1 3 4 3 6 0z" />
+        </svg>
+        <span class="line"></span>
+      </div>
+
+      <blockquote class="opening-quote" id="opening-quote"></blockquote>
+
+      <div class="families-grid">
+        <div class="family-card">
+          <span class="family-label">NHÀ TRAI</span>
+          <p class="parent-name" id="groom-father"></p>
+          <p class="parent-name" id="groom-mother"></p>
+          <p class="family-address" id="groom-address"></p>
+        </div>
+
+        <div class="family-divider" aria-hidden="true"></div>
+
+        <div class="family-card">
+          <span class="family-label">NHÀ GÁI</span>
+          <p class="parent-name" id="bride-father"></p>
+          <p class="parent-name" id="bride-mother"></p>
+          <p class="family-address" id="bride-address"></p>
+        </div>
+      </div>
+
+      <div class="ceremony-announcement">
+        <p class="announce-kicker">TRÂN TRỌNG BÁO TIN LỄ THÀNH HÔN CỦA CON CHÚNG TÔI</p>
+
+        <div class="couple-formal">
+          <div class="person-block">
+            <span class="person-order" id="groom-order">Chú Rể</span>
+            <h3 class="person-name" id="groom-fullname">Xuân Trường</h3>
+          </div>
+
+          <span class="formal-amp">&amp;</span>
+
+          <div class="person-block">
+            <span class="person-order" id="bride-order">Cô Dâu</span>
+            <h3 class="person-name" id="bride-fullname">Hải Yến</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LỊCH TRÁI TIM & ĐẾM NGƯỢC NGÀY CƯỚI -->
+    <section class="section calendar-section reveal" id="calendar">
+      <div class="section-header">
+        <span class="section-eyebrow">NGÀY CHUNG ĐÔI</span>
+        <h2 class="section-title" id="calendar-month-label">Tháng 12 / 2026</h2>
+        <p class="section-subtitle" id="wedding-lunar-date"></p>
+      </div>
+
+      <div class="voile-card calendar-card">
+        <div class="calendar-weekdays">
+          <span>T2</span>
+          <span>T3</span>
+          <span>T4</span>
+          <span>T5</span>
+          <span>T6</span>
+          <span>T7</span>
+          <span>CN</span>
+        </div>
+        <div class="calendar-days" id="calendar-days"></div>
+      </div>
+
+      <!-- Đếm ngược -->
+      <div class="countdown-wrapper">
+        <p class="countdown-label">Cùng đếm ngược đến ngày hạnh phúc</p>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="countdown-box">
+            <span class="countdown-value" id="cd-days">00</span>
+            <span class="countdown-unit">Ngày</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-value" id="cd-hours">00</span>
+            <span class="countdown-unit">Giờ</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-value" id="cd-minutes">00</span>
+            <span class="countdown-unit">Phút</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-value" id="cd-seconds">00</span>
+            <span class="countdown-unit">Giây</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THỜI GIAN & ĐỊA ĐIỂM TỔ CHỨC -->
+    <section class="section events-section reveal" id="events">
+      <div class="section-header">
+        <span class="section-eyebrow">THÔNG TIN BUỔI LỄ</span>
+        <h2 class="section-title">Thời Gian &amp; Địa Điểm</h2>
+      </div>
+
+      <div class="events-list" id="events-list"></div>
+
+      <!-- Dress code & Thêm vào lịch -->
+      <div class="voile-card dresscode-card">
+        <span class="section-eyebrow">DRESS CODE GỢI Ý</span>
+        <p class="dresscode-note">Gam màu tinh khôi, nhẹ nhàng để cùng lưu giữ những khung hình đẹp nhất</p>
+        <div class="dresscode-swatches" id="dresscode-swatches"></div>
+        <button id="download-ics-btn" class="btn-outline" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span>Lưu ngày cưới vào Lịch (.ics)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. CÂU CHUYỆN TÌNH YÊU -->
+    <section class="section story-section reveal" id="story">
+      <div class="section-header">
+        <span class="section-eyebrow">OUR LOVE STORY</span>
+        <h2 class="section-title">Chuyện Tình Của Chúng Mình</h2>
+      </div>
+
+      <div class="story-timeline" id="story-timeline"></div>
+    </section>
+
+    <!-- 6. ALBUM HÌNH CƯỚI -->
+    <section class="section gallery-section reveal" id="gallery">
+      <div class="section-header">
+        <span class="section-eyebrow">WEDDING ALBUM</span>
+        <h2 class="section-title">Khoảnh Khắc Hạnh Phúc</h2>
+        <p class="section-subtitle">Chạm vào từng bức ảnh để xem kích thước lớn</p>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- 7. XÁC NHẬN THAM DỰ (RSVP) -->
+    <section class="section rsvp-section reveal" id="rsvp">
+      <div class="section-header">
+        <span class="section-eyebrow">R.S.V.P</span>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <p class="section-subtitle">
+          Quý khách vui lòng xác nhận để gia đình chuẩn bị đón tiếp chu đáo nhất
+        </p>
+      </div>
+
+      <form id="rsvp-form" class="voile-card form-card" novalidate>
+        <div class="form-group">
+          <label for="rsvp-name">Họ và tên của bạn *</label>
+          <input
+            id="rsvp-name"
+            name="name"
+            type="text"
+            placeholder="Ví dụ: Nguyễn Minh Anh"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Bạn sẽ tham dự chứ? *</label>
+          <div class="choice-pills">
+            <label class="choice-pill">
+              <input type="radio" name="attendance" value="yes" checked />
+              <span>Chắc chắn sẽ đến</span>
+            </label>
+            <label class="choice-pill">
+              <input type="radio" name="attendance" value="no" />
+              <span>Rất tiếc không thể đến</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rsvp-guests">Số lượng khách</label>
+            <select id="rsvp-guests" name="guests">
+              <option value="1">1 người</option>
+              <option value="2" selected>2 người</option>
+              <option value="3">3 người</option>
+              <option value="4">4 người</option>
+              <option value="5">Đi cùng gia đình (5+)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvp-side">Khách mời của</label>
+            <select id="rsvp-side" name="side">
+              <option value="Nhà trai">Nhà trai</option>
+              <option value="Nhà gái">Nhà gái</option>
+              <option value="Bạn chung">Bạn chung của hai đứa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="rsvp-note">Ghi chú thêm (nếu có)</label>
+          <textarea
+            id="rsvp-note"
+            name="note"
+            rows="2"
+            placeholder="Ví dụ: Ăn chay, đi cùng bé nhỏ..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Gửi Xác Nhận Tham Dự</button>
+        <p class="form-feedback" id="rsvp-feedback" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- 8. SỔ LƯU BÚT / GỬI LỜI CHÚC -->
+    <section class="section wishes-section reveal" id="wishes">
+      <div class="section-header">
+        <span class="section-eyebrow">GUESTBOOK</span>
+        <h2 class="section-title">Sổ Lưu Bút Yêu Thương</h2>
+        <p class="section-subtitle">Gửi những lời chúc tốt đẹp nhất đến cô dâu và chú rể</p>
+      </div>
+
+      <form id="wish-form" class="voile-card form-card" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="wish-name">Tên của bạn *</label>
+            <input id="wish-name" type="text" placeholder="Nhập tên của bạn" required />
+          </div>
+          <div class="form-group">
+            <label for="wish-side">Quan hệ / Phía</label>
+            <select id="wish-side">
+              <option value="Nhà trai">Nhà trai</option>
+              <option value="Nhà gái">Nhà gái</option>
+              <option value="Bạn bè">Bạn bè</option>
+              <option value="Đồng nghiệp">Đồng nghiệp</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="wish-message">Lời chúc phúc *</label>
+          <textarea
+            id="wish-message"
+            rows="3"
+            placeholder="Viết lời chúc ngọt ngào gửi đến cặp đôi..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Gửi Lời Chúc</button>
+      </form>
+
+      <div class="wishes-list" id="wishes-list"></div>
+    </section>
+
+    <!-- 9. HỘP MỪNG CƯỚI (INLINE CTA) -->
+    <section class="section gift-section reveal" id="gift">
+      <div class="voile-card gift-banner">
+        <span class="section-eyebrow">WEDDING GIFT</span>
+        <h2 class="section-title">Hộp Mừng Cưới</h2>
+        <p class="gift-desc">
+          Nếu ở xa không thể đến chung vui trực tiếp, bạn vẫn có thể gửi lời chúc và món quà yêu thương đến cặp đôi qua mã QR bên dưới.
+        </p>
+        <button id="open-gift-btn" class="btn-primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="8" width="18" height="13" rx="1.5" />
+            <path d="M12 8v13M3 12h18M12 8c-1.5-3-5-3-5-1s3.5 1 5 1zm0 0c1.5-3 5-3 5-1s-3.5 1-5 1z" />
+          </svg>
+          <span>Gửi Mừng Cưới (QR)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 10. FOOTER & TẠO LINK MỜI CÁ NHÂN HÓA -->
+    <footer class="footer-section reveal">
+      <div class="footer-monogram">
+        <span id="footer-initial-groom">T</span>
+        <span>&amp;</span>
+        <span id="footer-initial-bride">Y</span>
+      </div>
+      <h3 class="footer-thankyou-title">Thank You!</h3>
+      <p class="footer-thankyou-text" id="footer-thankyou-text"></p>
+      <p class="footer-date" id="footer-date">27 . 12 . 2026</p>
+
+      <div class="footer-tools">
+        <button id="open-share-btn" class="btn-text" type="button">
+          Tạo link mời theo tên khách (Zalo / Messenger)
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       NÚT NỔI: NHẠC NỀN & HỘP MỪNG CƯỚI
+       ========================================================= -->
+  <div class="floating-controls" aria-label="Điều khiển nhanh">
+    <button
+      id="music-toggle-btn"
+      class="fab-btn fab-music"
+      type="button"
+      title="Bật / Tắt nhạc nền"
+      aria-label="Bật hoặc tắt nhạc nền"
+      aria-pressed="false"
+    >
+      <svg class="icon-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <span class="music-slash" aria-hidden="true"></span>
+    </button>
+
+    <button
+      id="fab-gift-btn"
+      class="fab-btn fab-gift"
+      type="button"
+      title="Hộp mừng cưới"
+      aria-label="Mở hộp mừng cưới"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="3" y="8" width="18" height="13" rx="1.5" />
+        <path d="M12 8v13M3 12h18M12 8c-1.5-3-5-3-5-1s3.5 1 5 1zm0 0c1.5-3 5-3 5-1s-3.5 1-5 1z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MODAL HỘP MỪNG CƯỚI (QR CHÚ RỂ & CÔ DÂU)
+       ========================================================= -->
+  <div id="gift-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal="gift-modal" aria-label="Đóng">&times;</button>
+      <span class="section-eyebrow">WEDDING GIFT</span>
+      <h3 id="gift-modal-title" class="modal-title">Hộp Mừng Cưới</h3>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" type="button" data-gift-tab="groom" role="tab" aria-selected="true">
+          Mừng Chú Rể
+        </button>
+        <button class="modal-tab" type="button" data-gift-tab="bride" role="tab" aria-selected="false">
+          Mừng Cô Dâu
+        </button>
+      </div>
+
+      <div class="gift-detail" id="gift-detail">
+        <div class="qr-frame">
+          <img id="gift-qr-img" src="" alt="Mã QR chuyển khoản mừng cưới" />
+        </div>
+        <p class="gift-bank" id="gift-bank-name"></p>
+        <p class="gift-holder" id="gift-account-holder"></p>
+        <div class="gift-account-row">
+          <code id="gift-account-number"></code>
+          <button id="copy-account-btn" class="btn-copy" type="button">Sao chép</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL TẠO LINK CÁ NHÂN HÓA TÊN KHÁCH MỜI
+       ========================================================= -->
+  <div id="share-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal="share-modal" aria-label="Đóng">&times;</button>
+      <span class="section-eyebrow">CÁ NHÂN HÓA THIỆP</span>
+      <h3 id="share-modal-title" class="modal-title">Tạo Link Mời Riêng</h3>
+      <p class="modal-desc">Nhập tên khách mời để tạo đường dẫn hiển thị tên riêng trên thiệp khi gửi qua Zalo / Messenger.</p>
+
+      <div class="form-group">
+        <label for="share-guest-input">Tên khách mời</label>
+        <input id="share-guest-input" type="text" placeholder="Ví dụ: Anh Minh &amp; Gia Đình" />
+      </div>
+
+      <div class="share-preview-box">
+        <input id="share-link-output" type="text" readonly />
+        <button id="copy-share-link-btn" class="btn-copy" type="button">Sao chép link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX XEM ẢNH CƯỚI TOÀN MÀN HÌNH
+       ========================================================= -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh cưới">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Đóng">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Ảnh trước">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Ảnh tiếp theo">&#8250;</button>
+  </div>
+
+  <!-- Thông báo Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Nhạc nền MP3 (tùy chọn trong config.js) -->
+  <audio id="bg-audio" loop preload="none"></audio>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
