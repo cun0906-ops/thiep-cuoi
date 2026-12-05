@@ -50,7 +50,6 @@
     $("#intro-date").textContent = cfg.wedding.displayDate;
     $("#intro-guest-name").textContent = guestName;
 
-    $("#hero-image").src = cfg.images.hero;
     $("#hero-subtitle").textContent = cfg.quotes.heroSubtitle;
     $("#hero-guest-pill").textContent = `Kính mời: ${guestName}`;
     $("#hero-groom").textContent = cfg.couple.groom.shortName;
@@ -153,6 +152,105 @@
     $("#footer-initial-bride").textContent = cfg.couple.bride.initial;
     $("#footer-thankyou-text").textContent = cfg.quotes.footerThankYou;
     $("#footer-date").textContent = cfg.wedding.displayDate;
+  }
+
+  /* ============================================================
+     3B. SLIDE ẢNH BÌA HERO (CROSSFADE + KEN BURNS + VUỐT CHUYỂN)
+     ============================================================ */
+  function setupHeroSlideshow() {
+    const container = $("#hero-slides");
+    const dotsWrap = $("#hero-slide-dots");
+    const heroSection = $("#hero");
+    if (!container) return;
+
+    const slidesData =
+      Array.isArray(cfg.images.heroSlides) && cfg.images.heroSlides.length
+        ? cfg.images.heroSlides
+        : [cfg.images.hero];
+
+    container.innerHTML = slidesData
+      .map(
+        (src, i) => `
+      <div class="hero-slide ${i === 0 ? "is-active" : ""}">
+        <img src="${escapeAttr(src)}" alt="Ảnh cưới ${escapeAttr(cfg.couple.groom.shortName)} &amp; ${escapeAttr(cfg.couple.bride.shortName)} (${i + 1})" />
+      </div>
+    `
+      )
+      .join("");
+
+    if (slidesData.length <= 1) {
+      if (dotsWrap) dotsWrap.style.display = "none";
+      return;
+    }
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = slidesData
+        .map(
+          (_, i) =>
+            `<button type="button" class="hero-dot ${i === 0 ? "is-active" : ""}" data-slide="${i}" aria-label="Ảnh bìa ${i + 1}"></button>`
+        )
+        .join("");
+    }
+
+    const slideEls = $$("#hero-slides .hero-slide");
+    const dotEls = $$("#hero-slide-dots .hero-dot");
+    let current = 0;
+    let timer = null;
+
+    function goTo(idx) {
+      const next = (idx + slideEls.length) % slideEls.length;
+      if (next === current) return;
+
+      slideEls[current].classList.remove("is-active");
+      dotEls[current]?.classList.remove("is-active");
+
+      // Reset Ken Burns animation cleanly on incoming slide
+      const nextImg = slideEls[next].querySelector("img");
+      if (nextImg) {
+        nextImg.style.animation = "none";
+        void nextImg.offsetWidth;
+        nextImg.style.animation = "";
+      }
+
+      slideEls[next].classList.add("is-active");
+      dotEls[next]?.classList.add("is-active");
+      current = next;
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => goTo(current + 1), 4600);
+    }
+
+    dotsWrap?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".hero-dot");
+      if (!btn) return;
+      goTo(Number(btn.dataset.slide));
+      resetTimer();
+    });
+
+    // Hỗ trợ vuốt trái / phải trên điện thoại
+    let touchStartX = 0;
+    heroSection?.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+    heroSection?.addEventListener(
+      "touchend",
+      (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          goTo(dx < 0 ? current + 1 : current - 1);
+          resetTimer();
+        }
+      },
+      { passive: true }
+    );
+
+    resetTimer();
   }
 
   /* ============================================================
@@ -1022,6 +1120,7 @@
      INIT
      ============================================================ */
   hydrateContent();
+  setupHeroSlideshow();
   renderCalendar();
   startCountdown();
   setupGallery();

@@ -118,6 +118,12 @@ window.WEDDING_CONFIG = {
   // Hình ảnh (có thể thay bằng ảnh cưới của bạn trong thư mục assets/images/)
   images: {
     hero: "assets/images/hero.jpg",
+    // Danh sách ảnh chạy slide ở đầu trang (thêm bao nhiêu ảnh tùy thích)
+    heroSlides: [
+      "assets/images/hero.jpg",
+      "assets/images/gallery-1.jpg",
+      "assets/images/gallery-2.jpg",
+    ],
     gallery: [
       {
         src: "assets/images/hero.jpg",
