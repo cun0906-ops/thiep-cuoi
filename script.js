@@ -467,6 +467,8 @@
 
       await postToGoogleSheet(entry);
 
+      form.reset();
+
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = "Gửi Xác Nhận Tham Dự";
@@ -563,7 +565,7 @@
         listEl.scrollTop = 0;
         listEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
-      msgEl.value = "";
+      form.reset();
 
       if (submitBtn) {
         submitBtn.disabled = true;
