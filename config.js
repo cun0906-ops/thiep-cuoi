@@ -199,6 +199,13 @@ window.WEDDING_CONFIG = {
     title: "Nhạc Cưới Mẫu Trắng Voan",
   },
 
+  // Kết nối Google Sheets để lưu danh sách Xác Nhận Tham Dự (RSVP) & đồng bộ Sổ Lưu Bút
+  // Dán link Web App Google Apps Script vào đây (xem file google-apps-script.gs)
+  api: {
+    googleScriptUrl:
+      "https://script.google.com/macros/s/AKfycbz89tWkCjJSifI4mS-SGhU35blXmMLyyKdZ_NIQXaWyuZ_WwUWbme0NNA631Ymcskxb/exec",
+  },
+
   // Lời chúc mẫu hiển thị sẵn trong Sổ Lưu Bút
   initialWishes: [
     {

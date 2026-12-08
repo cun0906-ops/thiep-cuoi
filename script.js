@@ -401,13 +401,34 @@
   }
 
   /* ============================================================
-     7. RSVP & SỔ LƯU BÚT (LƯU TRỮ LOCALSTORAGE)
+     7. RSVP & SỔ LƯU BÚT (ĐỒNG BỘ GOOGLE SHEETS + LOCALSTORAGE)
      ============================================================ */
+  function getSheetApiUrl() {
+    return (cfg.api?.googleScriptUrl || "").trim();
+  }
+
+  async function postToGoogleSheet(payload) {
+    const url = getSheetApiUrl();
+    if (!url) return { ok: false, skipped: true };
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) return { ok: false };
+      return { ok: true };
+    } catch (_) {
+      return { ok: false };
+    }
+  }
+
   function setupRsvp() {
     const form = $("#rsvp-form");
     const feedback = $("#rsvp-feedback");
+    const submitBtn = form.querySelector('button[type="submit"]');
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = $("#rsvp-name").value.trim();
       if (!name) {
@@ -422,19 +443,32 @@
       const note = $("#rsvp-note").value.trim();
 
       const entry = {
+        type: "rsvp",
         name,
-        attendance,
+        attendance: attendance === "yes" ? "Chắc chắn tham dự" : "Rất tiếc không thể đến",
         guests,
         side,
         note,
-        submittedAt: new Date().toISOString(),
+        submittedAt: new Date().toLocaleString("vi-VN"),
       };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Đang gửi xác nhận...";
+      }
 
       try {
         const list = JSON.parse(localStorage.getItem(STORAGE_RSVP_KEY) || "[]");
         list.unshift(entry);
         localStorage.setItem(STORAGE_RSVP_KEY, JSON.stringify(list));
       } catch (_) {}
+
+      await postToGoogleSheet(entry);
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Gửi Xác Nhận Tham Dự";
+      }
 
       feedback.textContent =
         attendance === "yes"
@@ -444,7 +478,7 @@
     });
   }
 
-  function loadWishes() {
+  function loadLocalWishes() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_WISHES_KEY) || "null");
       if (Array.isArray(saved) && saved.length) return saved;
@@ -452,12 +486,13 @@
     return [...(cfg.initialWishes || [])];
   }
 
-  function renderWishes(wishes) {
+  function renderWishes(wishes, highlightFirst = false) {
     const list = $("#wishes-list");
+    if (!list) return;
     list.innerHTML = wishes
       .map(
-        (w) => `
-      <article class="wish-card">
+        (w, i) => `
+      <article class="wish-card ${highlightFirst && i === 0 ? "is-new" : ""}">
         <div class="wish-head">
           <span class="wish-author">${escapeHtml(w.name)}</span>
           <span class="wish-badge">${escapeHtml(w.side || "Khách mời")}</span>
@@ -470,10 +505,30 @@
   }
 
   function setupWishes() {
-    let wishes = loadWishes();
+    let wishes = loadLocalWishes();
     renderWishes(wishes);
 
-    $("#wish-form").addEventListener("submit", (e) => {
+    // Tải toàn bộ lời chúc thực từ Google Sheets (nếu đã cấu hình URL)
+    const apiUrl = getSheetApiUrl();
+    if (apiUrl) {
+      fetch(`${apiUrl}${apiUrl.includes("?") ? "&" : "?"}action=wishes`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && Array.isArray(data.wishes) && data.wishes.length) {
+            wishes = data.wishes;
+            try {
+              localStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(wishes));
+            } catch (_) {}
+            renderWishes(wishes);
+          }
+        })
+        .catch(() => {});
+    }
+
+    const form = $("#wish-form");
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nameEl = $("#wish-name");
       const msgEl = $("#wish-message");
@@ -486,19 +541,40 @@
         return;
       }
 
-      wishes.unshift({
+      const newWish = {
+        type: "wish",
         name,
         side: sideEl.value,
         message,
-        time: "Vừa xong",
-      });
+        time: new Date().toLocaleString("vi-VN"),
+      };
 
+      wishes.unshift(newWish);
       try {
         localStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(wishes));
       } catch (_) {}
 
-      renderWishes(wishes);
+      // Hiển thị ngay lập tức lời chúc vừa gửi và cuộn nhẹ tới đầu danh sách
+      renderWishes(wishes, true);
+      const listEl = $("#wishes-list");
+      if (listEl) {
+        listEl.scrollTop = 0;
+        listEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
       msgEl.value = "";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Đang gửi lời chúc...";
+      }
+
+      await postToGoogleSheet(newWish);
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Gửi Lời Chúc";
+      }
+
       showToast("Cảm ơn lời chúc ngọt ngào của bạn!");
     });
   }
